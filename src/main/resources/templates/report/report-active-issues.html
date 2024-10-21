@@ -27,9 +27,36 @@
         </tr>
         </thead>
         <tbody>
+            <tr th:each="issue, iterationStatus: ${issueList}">
+                <td th:text="${issue.issueId}"></td>
+                <td th:text="${issue.roomModel.roomNumber}"></td>
+                <td th:text="${issue.description}"></td>
+                <td th:text="${issue.reportedOn}"></td>
+                <td th:text="${issue.reportedBy}"></td>
+                <td th:text="${issue.status}"></td>
+                <td th:text="${issue.unresolvedDays}"></td>
+            </tr>
+
         </tbody>
     </table>
 </div>
 
 </body>
+
+<!-- kalo datatable gabisa -->
+<script th:src="@{/assets/js/jquery-3.6.1.min.js}"></script>
+<script th:src="@{/assets/js/jquery.dataTables.js}"></script>
+<script th:src="@{/assets/js/bootstrap.bundle.min.js}"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#table_result').DataTable({
+            "paging": true,
+            "searching": true,
+            "info": true,
+            "lengthChange": true,
+            "pageLength": 10
+        });
+    });
+</script>
 </html>

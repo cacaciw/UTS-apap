@@ -26,6 +26,21 @@
         </tr>
         </thead>
         <tbody>
+
+            <tr th:each="room, iterationStatus: ${roomList}">
+                <td th:text="${room.roomId}"></td>
+                <td th:text="${room.roomNumber}"></td>
+                <td th:text="${room.roomName}"></td>
+                <td th:text="${room.buildingName}"></td>
+                <td th:text="${room.faculty}"></td>
+                <td>
+                    <a type="button" class="btn btn-md btn-primary" 
+                    th:href="@{/ruang/{roomId}/view(roomId=${room.roomId})}">
+                    Detail
+                    </a>
+                </td>
+            </tr>
+
         </tbody>
     </table>
 </div>

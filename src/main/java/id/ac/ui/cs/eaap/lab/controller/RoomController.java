@@ -13,7 +13,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
@@ -22,15 +21,29 @@ import java.util.List;
 @RequestMapping("/ruang")
 public class RoomController {
 
-    @Autowired
+    //@Autowired
     ListService listService;
+
+    //@Autowired
+    RoomService roomService;
+
+    //@Autowired
+    IssueService issueService;
+
+    // Constructor-based Dependency Injection
+    public RoomController(ListService listService, RoomService roomService, IssueService issueService) {
+        this.listService = listService;
+        this.roomService = roomService;
+        this.issueService = issueService;
+    }
 
 
     @GetMapping("/view-all")
     public String viewAllPage(Model model) {
         log.info("view all issues");
-        // TODO
-        List<RoomModel> roomModels = new ArrayList<>();
+        // udah
+        List<RoomModel> roomModels = roomService.findAll();
+
         model.addAttribute("roomList", roomModels);
         return "room/view-all";
     }
@@ -54,8 +67,9 @@ public class RoomController {
             return "redirect:/ruang/add";
         }
 
-        // TODO: store to database
-
+        // udah jg
+        roomService.add(roomModel);
+        
         redirectAttrs.addFlashAttribute("success",
                 String.format("Ruang berhasil disimpan dengan id %d", roomModel.getRoomId()));
         return "redirect:/ruang/view-all";
@@ -64,11 +78,11 @@ public class RoomController {
 
     @GetMapping("/{id}/view")
     public String detail(@PathVariable Long id, Model model, RedirectAttributes redirectAttrs) {
-        // TODO
-        RoomModel roomModel = new RoomModel();
+        // udah
+        RoomModel roomModel = roomService.getRoomById(id);
         model.addAttribute("roomModel", roomModel);
 
-        List<IssueModel> issueList = new ArrayList<>();
+        List<IssueModel> issueList = issueService.getIssuesByRoom(roomModel);
         model.addAttribute("issueList", issueList);
 
         IssueModel issueModel = new IssueModel();
@@ -83,8 +97,11 @@ public class RoomController {
 
     @GetMapping("/search")
     public String searchByName(@RequestParam(name = "name") String name, Model model) {
-        // TODO
-        return "error/404.html";
+        // udah
+        List<RoomModel> filteredRooms = roomService.searchByName(name);
+        System.out.println("jadi roomsnya ada "+ filteredRooms);
+        model.addAttribute("roomList", filteredRooms);
+        return "room/view-all";
     }
 
 }

@@ -21,15 +21,22 @@ import java.util.Optional;
 @RequestMapping("/lapor")
 public class IssueController {
 
-    @Autowired
+    //@Autowired
     ListService listService;
 
+    //@Autowired
+    IssueService issueService;
+
+    public IssueController(ListService listService, IssueService issueService){
+        this.listService = listService;
+        this.issueService = issueService;
+    }
 
     @GetMapping("/view-all")
     public String viewAllIssues(Model model) {
-        // TODO
+        // udah
         log.info("view all issues");
-        List<IssueModel> issueModels = new ArrayList<>();
+        List<IssueModel> issueModels = issueService.findAll();
         model.addAttribute("issueList", issueModels);
         return "issue/view-all";
     }
@@ -48,7 +55,8 @@ public class IssueController {
         issueModel.setStatus(listService.getStatusOptionsList().get(0));
 
         log.info(issueModel.toString());
-        // TODO: store to database
+        // udah store to database
+        issueService.add(issueModel);
         log.info("after save\n{}", issueModel);
 
         redirectAttrs.addFlashAttribute("success",
@@ -59,8 +67,8 @@ public class IssueController {
 
     @GetMapping(value = "/{id}/update")
     public String updateStatus(@PathVariable Long id, Model model) {
-        // TODO
-        IssueModel issueModel = new IssueModel();
+        // udah
+        IssueModel issueModel = issueService.getById(id);
         model.addAttribute("issueModel", issueModel);
         model.addAttribute("listService", listService);
 
@@ -75,7 +83,8 @@ public class IssueController {
             return "redirect:/lapor/view-all";
         }
 
-        // TODO: store to database
+        // udah store to database
+        issueService.update(issueModel);
 
         redirectAttrs.addFlashAttribute("success",
                 "Status berhasil di update");

@@ -79,6 +79,19 @@
                     </tr>
                     </thead>
                     <tbody>
+                        <tr th:each="issue, iterationStatus: ${issueList}">
+                            <th th:text="${issue.issueId}"></th>
+                            <th th:text="${issue.description}"></th>
+                            <th th:text="${issue.reportedOn}"></th>
+                            <th th:text="${issue.reportedBy}"></th>
+    
+                            <th th:text="${issue.status}"></th>
+                            <th>
+                              <a type="button" class="btn btn-md btn-primary"
+                                th:href="@{/lapor/{issueId}/update(issueId=${issue.issueId})}">
+                                Update Status</a>
+                            </th>
+                          </tr>
                     </tbody>
                 </table>
 

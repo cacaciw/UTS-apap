@@ -25,10 +25,12 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td>Data 1</td>
-            <td>Data 2</td>
-        </tr>
+
+            <tr th:each="faculty, iterationStatus: ${facultyCaseList}">
+                <td th:text="${faculty.faculty}"></td>
+                <td th:text="${faculty.cases}"></td>
+            </tr>
+
         </tbody>
     </table>
 
@@ -41,4 +43,66 @@
 
 
 </body>
+
+<!-- kalo datatable gabisa -->
+<script th:src="@{/assets/js/jquery-3.6.1.min.js}"></script>
+<script th:src="@{/assets/js/jquery.dataTables.js}"></script>
+<script th:src="@{/assets/js/bootstrap.bundle.min.js}"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#table_result').DataTable({
+            "paging": true,
+            "searching": true,
+            "info": true,
+            "lengthChange": true,
+            "pageLength": 10
+        });
+    });
+</script>
+
+<script th:inline="javascript">
+    var labels = [[${key}]]
+    var values = [[${value}]]
+
+
+    var colors = [
+        'rgba(255, 99, 132, 0.2)',
+        'rgba(54, 162, 235, 0.2)',
+        'rgba(255, 206, 86, 0.2)',
+        'rgba(75, 192, 192, 0.2)',
+        'rgba(153, 102, 255, 0.2)',
+        'rgba(255, 159, 64, 0.2)'
+    ];
+    var borderColors= [
+        'rgba(255, 99, 132, 1)',
+        'rgba(54, 162, 235, 1)',
+        'rgba(255, 206, 86, 1)',
+        'rgba(75, 192, 192, 1)',
+        'rgba(153, 102, 255, 1)',
+        'rgba(255, 159, 64, 1)'
+    ];
+
+    var ctx = document.getElementById('myChart')
+    new Chart(ctx, {
+        type: 'bar', 
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Chart Data',
+                data: values,
+                backgroundColor: colors, 
+                borderColor: borderColors,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+  </script>
 </html>
