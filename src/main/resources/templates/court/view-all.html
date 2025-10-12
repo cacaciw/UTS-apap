@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lihat Semua Court - UTS APAP SP 2025</title>
+    <object th:insert="~{fragments/fragment::css}" th:remove="tag"></object>
+    <object th:insert="~{fragments/fragment::js}" th:remove="tag"></object>
+</head>
+<body>
+<nav th:replace="~{fragments/fragment::navbar(court-view-all)}"></nav>
+
+<div class="container">
+
+    <div class="alert alert-primary" role="alert" th:text="${success}" th:if="${success}"></div>
+    <div class="alert alert-danger" role="alert" th:text="${error}" th:if="${error}"></div>
+
+    <form class="form-inline mb-3" th:action="@{/court/view-all}" method="get">
+    <select class="form-control mr-2" name="status">
+        <option value="" th:selected="${selectedStatus == null or selectedStatus == ''}">Semua Status</option>
+        <option value="tersedia" th:selected="${selectedStatus == 'tersedia'}">Tersedia</option>
+        <option value="disewakan" th:selected="${selectedStatus == 'disewakan'}">Disewakan</option>
+        <option value="disewakan" th:selected="${selectedStatus == 'perbaikan'}">Sedang Perbaikan</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Filter</button>
+    </form>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Branch</th>
+            <th>Id Court</th>
+            <th>Kode Court</th>
+            <th>Coach</th>
+            <th class="text-right">Harga Sewa</th>
+            <th>Insiden Terlaporkan</th>
+            <th>Status</th>
+            <th>Action</th>    
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="court, iterationStatus : ${courtList}"
+            th:style="${iterationStatus.even} ? 'background: #caf0f8;'">
+            <td th:text="${court.branchModel.namaBranch}"></td>
+            <td th:text="${court.courtId}"></td>
+            <td th:text="${court.nomorCourt}"></td>
+            <td th:text="${court.coach}"></td>
+            <td class="text-right" th:text="${#numbers.formatDecimal(court.hargaSewa, 0, 'COMMA', 0, 'POINT')}"></td>
+            <td th:text="${court.insiden}"></td>
+            <td th:text="${court.status}"></td>
+            <td>
+                <a class="btn btn-secondary"
+                   th:href="@{/court/{courtId}/update(courtId=${court.courtId})}">Update</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="col-2">
+        <a class="btn btn-primary" href="/">Back</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Template</title>
+    <head th:fragment="css">
+        <link rel="stylesheet" th:href="@{/assets/css/apap.css}"/>
+        <link rel="stylesheet" th:href="@{/assets/css/bootstrap.min.css}"/>
+        <link rel="stylesheet" type="text/css" href="/assets/css/dataTables.min.css">
+    </head>
+
+    <head th:fragment="js">
+        <script src="/assets/js/jquery-3.7.1.min.js"></script>
+        <script th:src="@{/assets/js/bootstrap.bundle.min.js}"></script>
+
+        <script type="text/javascript" charset="utf8" src="/assets/js/dataTables.js"></script>
+    </head>
+</head>
+
+<body>
+<nav th:fragment="navbar(activeTab)" class="navbar navbar-expand-lg navbar-light bg-light mb-5">
+    <a class="navbar-brand font-weight-bold text-primary" href="/">
+       SmartBooking - UTS APAP SP 2025
+    </a>
+    <button class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav mr-auto">
+            <li th:class="${activeTab == 'home'} ? 'active' : ''">
+                <a class="nav-item nav-link" th:href="@{/}">
+                    Beranda<span class="sr-only"></span></a>
+            </li>
+            <li th:class="${activeTab == 'branch-view-all'} ? 'active' : '' ">
+                <a class="nav-item nav-link" th:href="@{/branch/view-all}">
+                    Lihat Cabang<span class="sr-only"></span></a>
+            </li>
+            <li th:class="${activeTab == 'branch-add'} ? 'active' : '' ">
+                <a class="nav-item nav-link" th:href="@{/branch/add}">
+                    Tambah Cabang<span class="sr-only"></span></a>
+            </li>
+            <li th:class="${activeTab == 'court-view-all'} ? 'active' : '' ">
+                <a class="nav-item nav-link" th:href="@{/court/view-all}">
+                    Lihat Semua Court<span class="sr-only"></span></a>
+            </li>
+            <li th:class="${activeTab == 'court-tersedia'} ? 'active' : '' ">
+                <a class="nav-item nav-link" th:href="@{/court/tersedia}">
+                    Lihat Court Tersedia<span class="sr-only"></span></a>
+            </li>
+            <li th:class="${activeTab == 'statistik'} ? 'active' : '' ">
+                <a class="nav-item nav-link" th:href="@{/report/statistics}">
+                    Statistik<span class="sr-only"></span></a>
+            </li>
+        </ul>
+        <form class="form-inline my-2 my-lg-0" th:action="@{/branch/search}" method="get">
+            <input class="form-control mr-sm-2" type="search"
+                   name="name" placeholder="nama branch" aria-label="Cari">
+            <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">
+                Cari
+            </button>
+        </form>
+    </div>
+</nav>
+</body>
+
+</html>
