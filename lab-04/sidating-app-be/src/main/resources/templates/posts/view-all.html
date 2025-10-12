@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Posts</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 0; }
+        .header { text-align: center; padding: 20px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.1); }
+        .header h1 { margin: 0; }
+        .container { width: 90%; max-width: 1000px; margin: 20px auto; }
+        .actions { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .filters { display: flex; gap: 10px; }
+        select, button { padding: 6px 12px; border-radius: 4px; border: 1px solid #ddd; font-size: 14px; }
+        .btn { text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 14px; }
+        .btn-primary { background: #007bff; color: #fff; border: none; }
+        .btn-primary:hover { background: #0056b3; }
+        .btn-warning { background: #ffc107; color: #000; border: none; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-danger { background: #dc3545; color: #fff; border: none; }
+        .btn-danger:hover { background: #b02a37; }
+        .btn-secondary { background: #6c757d; color: #fff; border: none; }
+        .btn-secondary:hover { background: #565e64; }
+        .posts-list { display: flex; flex-direction: column; gap: 20px; }
+        .post-card { background: #fff; padding: 15px; border-radius: 8px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,.1); }
+        .post-header { font-weight: bold; font-size: 18px; color: #007bff; }
+        .post-meta { font-size: 14px; color: #666; margin-bottom: 10px; }
+        .post-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+        .post-footer { display: flex; gap: 10px; margin-top: 10px; }
+        .post-stats { display: flex; gap: 15px; margin-bottom: 10px; }
+        .stat-item { font-size: 14px; color: #666; }
+        .like-count { color: #e74c3c; font-weight: bold; }
+        .time-ago { color: #95a5a6; font-style: italic; }
+        .no-posts { text-align: center; padding: 40px; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>All Posts</h1>
+    </div>
+
+    <div class="container">
+        <div class="actions">
+            <a class="btn btn-primary" th:href="@{/posts/create}">+ Create New Post</a>
+            <div class="filters">
+                <form method="get" th:action="@{/posts}">
+                    <select name="userId">
+                        <option value="" th:selected="${selectedUser == null}">-- All Users --</option>
+                        <option th:each="user : ${userProfiles}" 
+                                th:value="${user.id}" 
+                                th:text="${user.name}"
+                                th:selected="${selectedUser != null and selectedUser.equals(user.id)}"></option>
+                    </select>
+                    <select name="sort">
+                        <option value="desc" th:selected="${selectedSort == 'desc'}">Newest First</option>
+                        <option value="asc" th:selected="${selectedSort == 'asc'}">Oldest First</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-secondary">Apply</button>
+                    <a th:href="@{/posts}" class="btn btn-secondary">Reset</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Posts List -->
+        <div class="posts-list" th:if="${not #lists.isEmpty(posts)}">
+            <div class="post-card" th:each="post : ${posts}">
+                <div class="post-header" th:text="${post.userProfileName}">Username</div>
+                <div class="post-meta" th:text="${post.userProfileName} + ' - ' + ${post.caption}"></div>
+                <img th:src="${post.imageUrl}" class="post-image" alt="Post image"/>
+                
+                <div class="post-stats">
+                    <div class="stat-item like-count">
+                        ❤️ <span th:text="${post.likeCount}">0</span> likes
+                    </div>
+                    <div class="stat-item time-ago" th:text="${post.timeAgo}">Just now</div>
+                </div>
+
+                <div class="post-footer">
+                    <a class="btn btn-primary" th:href="@{/posts/{id}(id=${post.id})}">View</a>
+                    <a class="btn btn-warning" th:href="@{/posts/update/{id}(id=${post.id})}">Edit</a>
+                    <form th:action="@{/posts/delete/{id}(id=${post.id})}" method="post" style="display:inline;">
+                        <input type="hidden" name="_method" value="delete"/>
+                        <button class="btn btn-danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-posts" th:if="${#lists.isEmpty(posts)}">
+            <p>No posts found.</p>
+            <p th:if="${selectedUser != null}">Try selecting a different user or <a th:href="@{/posts}">reset the filter</a>.</p>
+        </div>
+    </div>
+</body>
+</html>

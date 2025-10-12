@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: sidating-app-be
+
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:35001/sidatingapp-dev
+    username: sidatingapp-dev
+    password: CLI-825.2025X
+
+  profiles:
+    active: 'dev'
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

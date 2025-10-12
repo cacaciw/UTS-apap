@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Love Match Score</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 20px; }
+        .container { background: #fff; padding: 20px; border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,.1); max-width: 600px; margin: auto; }
+        h1 { text-align: center; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        .actions { margin-top: 15px; display: flex; gap: 10px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; background: #28a745; color: #fff; cursor: pointer; }
+        button:hover { background: #218838; }
+        a { text-decoration: none; background: #007bff; color: #fff; padding: 6px 12px; border-radius: 4px; }
+        a:hover { background: #0056b3; }
+        .result { margin-top: 20px; text-align: center; }
+        .result img { max-width: 100%; border-radius: 6px; margin-top: 10px; }
+        .error { color: #dc3545; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Love Match Score</h1>
+
+    <form th:action="@{/profile/match}" method="post">
+        <label for="user1">User 1</label>
+        <select id="user1" name="user1" required>
+            <option value="" th:selected="${selected1 == null}">-- Select User 1 --</option>
+            <option th:each="u : ${userProfiles}"
+                    th:value="${u.id}"
+                    th:text="${u.name}"
+                    th:selected="${selected1 != null and selected1.equals(u.id)}"></option>
+        </select>
+
+        <label for="user2">User 2</label>
+        <select id="user2" name="user2" required>
+            <option value="" th:selected="${selected2 == null}">-- Select User 2 --</option>
+            <option th:each="u : ${userProfiles}"
+                    th:value="${u.id}"
+                    th:text="${u.name} "
+                    th:selected="${selected2 != null and selected2.equals(u.id)}"></option>
+        </select>
+
+        <div class="actions">
+            <button type="submit">Check Match</button>
+            <a th:href="@{/profile}">Back to Profiles</a>
+        </div>
+    </form>
+
+    <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+
+    <div class="result" th:if="${score != null}">
+        <h2 th:text="'Score: ' + ${score} + '%'">Score: 0%</h2>
+        <h3 th:text="${message}">Message</h3>
+        <img th:if="${imageUrl}" th:src="${imageUrl}" alt="Match image"/>
+    </div>
+</div>
+</body>
+</html>
