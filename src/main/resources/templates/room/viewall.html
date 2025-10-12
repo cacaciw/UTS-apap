@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+    <h2>All Rooms</h2>
+    <a th:href="@{/room/create}" class="btn btn-primary">+ Add Room</a>
+    <table>
+        <thead><tr><th>Name</th><th>description</th><th>Floor</th><th>Action</th></tr></thead>
+        <tbody>
+        <tr th:each="room : ${rooms}">
+            <td th:text="${room.name}"></td>
+            <td th:text="${room.description}"></td>
+            <td th:text="${room.floor}"></td>
+            <td>
+                <a th:href="@{|/room/${room.id}|}" class="btn btn-secondary">View</a>
+                <a th:href="@{|/room/update/${room.id}|}" class="btn btn-primary">Edit</a>
+                <a th:href="@{|/room/delete/${room.id}|}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+    <h2 th:text="${isUpdate} ? 'Update Room' : 'Create Room'"></h2>
+    <form th:action="${isUpdate ? '/room/update' : '/room/create'}" th:method="${isUpdate ? 'put' : 'post'}" th:object="${room}">
+        <h1 th:text="${isUpdate} ? 'Update Room' : 'Create Room'">Form Room</h1>
+        <input type="hidden" name="_method" value="put" th:if="${isUpdate}"/>
+        <input th:if="${isUpdate}" type="text" name="id" th:value="${room.id}">
+        <label>Name:</label>
+        <input type="text" name="name" th:value="${room.name}" required>
+        <label>floor:</label>
+        <input type="number" name="floor" th:value="${room.floor}" min="1" max="5" required>
+        <label>Description:</label>
+        <input type="text" name="description" th:value="${room.description}" required>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a th:href="@{/room}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</html>

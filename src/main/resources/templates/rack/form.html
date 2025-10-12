@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+  <h2 th:text="${isUpdate} ? 'Update Rack' : 'Create Rack'"></h2>
+  <form th:action="${isUpdate ? '/rack/update' : '/rack/create'}" th:method="${isUpdate ? 'put' : 'post'}" th:object="${rack}">
+    <h1 th:text="${isUpdate} ? 'Update Rack' : 'Create Rack'">Form Rack</h1>
+    <input type="hidden" name="_method" value="put" th:if="${isUpdate}"/>
+    <input th:if="${isUpdate}" type="text" name="id" th:value="${rack.id}" hidden>
+    <label>Code:</label>
+    <input type="text" name="code" th:value="${rack.code}">
+    <label>Category:</label>
+    <input type="text" name="category" th:value="${rack.category}">
+    <label>Capacity:</label>
+    <input type="number" name="capacity" th:value="${rack.capacity}">
+    <label>Room:</label>
+    <select name="roomId">
+      <option th:each="room : ${rooms}" th:value="${room.id}" th:text="${room.name}"></option>
+    </select>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a th:href="@{/rack}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+    <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <div>
+                <h2 style="margin:0 0 6px 0;">Welcome to <span style="color:#1f3c88;">APAP Lib</span></h2>
+                <p style="margin:0;color:#555;">Sistem informasi perpustakaan — ringkas, rapi, dan siap dikembangkan.</p>
+            </div>
+            <div style="text-align:right;">
+                <a th:href="@{/room/create}" class="btn btn-primary" style="margin-right:8px;">+ Add Room</a>
+                <a th:href="@{/rack/create}" class="btn btn-primary" style="margin-right:8px;">+ Add Rack</a>
+                <a th:href="@{/book/create}" class="btn btn-primary">+ Add Book</a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div style="display:flex;gap:12px;margin-bottom:18px;">
+            <div style="flex:1;background:#ffffff;padding:16px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                <div style="font-size:13px;color:#888">Rooms</div>
+                <div style="font-size:22px;font-weight:600;color:#1f3c88;" th:text="${roomCount} ?: 0">0</div>
+                <div style="font-size:12px;color:#666;margin-top:8px;">Manage room locations and descriptions</div>
+            </div>
+
+            <div style="flex:1;background:#ffffff;padding:16px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                <div style="font-size:13px;color:#888">Racks</div>
+                <div style="font-size:22px;font-weight:600;color:#1f3c88;" th:text="${rackCount} ?: 0">0</div>
+                <div style="font-size:12px;color:#666;margin-top:8px;">Track rack codes, categories & capacity</div>
+            </div>
+
+            <div style="flex:1;background:#ffffff;padding:16px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                <div style="font-size:13px;color:#888">Books</div>
+                <div style="font-size:22px;font-weight:600;color:#1f3c88;" th:text="${bookCount} ?: 0">0</div>
+                <div style="font-size:12px;color:#666;margin-top:8px;">Browse, add, move, or delete books</div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <a th:href="@{/room}" class="btn btn-secondary">View All Rooms</a>
+            <a th:href="@{/rack}" class="btn btn-secondary">View All Racks</a>
+            <a th:href="@{/book}" class="btn btn-secondary">View All Books</a>
+        </div>
+
+        <!-- Recent items -->
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:260px;background:#fff;padding:14px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                <h3 style="margin:0 0 8px 0;font-size:16px;color:#333;">Recent Rooms</h3>
+                <ul style="margin:0;padding-left:18px;color:#555;">
+                    <li th:each="r : ${recentRooms}" th:text="${r.name} + ' (floor: ' + ${r.floor} + ')'">Example Room</li>
+                    <li th:if="${#lists.isEmpty(recentRooms)}" style="color:#999;">No recent rooms</li>
+                </ul>
+            </div>
+
+            <div style="flex:1;min-width:260px;background:#fff;padding:14px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                <h3 style="margin:0 0 8px 0;font-size:16px;color:#333;">Recent Racks</h3>
+                <ul style="margin:0;padding-left:18px;color:#555;">
+                    <li th:each="rk : ${recentRacks}" th:text="${rk.code} + ' — ' + ${rk.category}">R-A01 — Fiction</li>
+                    <li th:if="${#lists.isEmpty(recentRacks)}" style="color:#999;">No recent racks</li>
+                </ul>
+            </div>
+
+            <div style="flex:1;min-width:260px;background:#fff;padding:14px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                <h3 style="margin:0 0 8px 0;font-size:16px;color:#333;">Recent Books</h3>
+                <ul style="margin:0;padding-left:18px;color:#555;">
+                    <li th:each="b : ${recentBooks}" th:text="${b.title} + ' — ' + ${b.author}">Sample Book — Author</li>
+                    <li th:if="${#lists.isEmpty(recentBooks)}" style="color:#999;">No recent books</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

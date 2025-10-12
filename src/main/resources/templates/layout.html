@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout">
+<head>
+    <meta charset="utf-8" />
+    <title th:text="${title} ?: 'APAP Lib'">APAP Lib</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #1f3c88;
+            color: white;
+            padding: 16px 32px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        header .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* SEARCH BAR */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px;
+        }
+
+        .search-bar input {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 180px;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .search-bar button:hover {
+            opacity: 0.9;
+        }
+
+        /* CONTAINER */
+        main.container {
+            background-color: white;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #1f3c88;
+            margin-bottom: 22px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 9px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #1f3c88;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #e63946;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #e8edff;
+            color: #1f3c88;
+            text-align: left;
+        }
+
+        tr:hover {
+            background-color: #f4f6ff;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* ALERT */
+        .alert {
+            padding: 14px 18px;
+            margin: 20px auto;
+            border-radius: 8px;
+            max-width: 900px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .alert-success {
+            background-color: #e8f9ee;
+            border-left: 6px solid #2e7d32;
+            color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav-container">
+        <h1>📚 APAP Lib</h1>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/room}">Rooms</a>
+            <a th:href="@{/rack}">Racks</a>
+            <a th:href="@{/book}">Books</a>
+
+            <!-- Search Form -->
+            <form th:action="@{/book/search}" method="get" class="search-bar">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Search book..." />
+                <button type="submit">Search</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<div th:if="${success}" class="alert alert-success">
+    ✅ <span th:text="${success}"></span>
+</div>
+
+<main class="container" th:insert="~{::content}">
+    <p>Welcome to APAP Lib</p>
+</main>
+
+<footer>© APAP Lib</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+  <h2>All Books</h2>
+  
+
+  <form th:action="@{/book}" method="get"
+        style="display:flex; align-items:center; gap:20px; margin-bottom:25px; flex-wrap:wrap;">
+
+    <div style="display:flex; flex-direction:column;">
+      <label for="room" style="font-weight:600; color:#1f3c88;">Room</label>
+      <select name="roomId" id="room"
+              style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; font-size:14px; min-width:160px;">
+        <option value="">All Rooms</option>
+        <option th:each="room : ${rooms}"
+                th:value="${room.id}"
+                th:text="${room.name}"
+                th:selected="${room.id == selectedRoom}"></option>
+      </select>
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+      <label for="rack" style="font-weight:600; color:#1f3c88;">Rack</label>
+      <select name="rackId" id="rack"
+              style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; font-size:14px; min-width:160px;">
+        <option value="">All Racks</option>
+        <option th:each="rack : ${racks}"
+                th:value="${rack.id}"
+                th:text="${rack.code}"
+                th:selected="${rack.id == selectedRack}"></option>
+      </select>
+    </div>
+
+    <div style="display:flex; gap:10px; align-items:end; margin-top:22px;">
+      <button type="submit" class="btn btn-primary" style="padding:8px 16px;">Filter</button>
+      <a th:href="@{/book}" class="btn btn-secondary" style="padding:8px 16px;">Reset</a>
+    </div>
+  </form>
+
+  <!-- 🔹 Add Book Button -->
+  <a th:href="@{/book/create}" class="btn btn-primary">+ Add Book</a>
+
+  <!-- 🔹 Books Table -->
+  <table>
+    <thead>
+    <tr>
+      <th>Title</th><th>ISBN</th><th>Author</th><th>Category</th><th>Rack</th><th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+      <td th:text="${book.title}"></td>
+      <td th:text="${book.isbn}"></td>
+      <td th:text="${book.author}"></td>
+      <td th:text="${book.category}"></td>
+      <td th:text="${book.rack.code} ?: 'N/A'"></td>
+      <td>
+        <a th:href="@{|/book/${book.id}|}" class="btn btn-secondary">View</a>
+        <a th:href="@{|/book/update/${book.id}|}" class="btn btn-primary">Edit</a>
+        <a th:href="@{|/book/delete/${book.id}|}" class="btn btn-danger">Delete</a>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(books)}">
+      <td colspan="6" style="text-align:center; color:#777;">No books found for this filter.</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</html>

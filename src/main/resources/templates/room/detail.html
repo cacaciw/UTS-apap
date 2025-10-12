@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+    <h2 th:text="'Room Detail: ' + ${room.name}"></h2>
+    <p><b>Description :</b> <span th:text="${room.description}"></span></p>
+    <p><b>Floor :</b> <span th:text="${room.floor}"></span></p>
+    <p><b>Rack Count :</b> <span th:text="${room.rackCount}"></span></p>
+    <p><b>Book Count :</b> <span th:text="${room.bookCount}"></span></p>
+
+    <h3>Racks in this Room:</h3>
+    <ul style="list-style:none;padding:0;">
+        <p>#4 Detail</p>
+    </ul>
+
+    <a th:href="@{/room}" class="btn btn-secondary">Back</a>
+</div>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+    <main>
+        <h2 class="text-2xl font-semibold mb-4">📖 Book Detail</h2>
+
+        <div class="bg-white shadow rounded p-4">
+            <p><strong>Title:</strong> <span th:text="${book.title}"></span></p>
+            <p><strong>Author:</strong> <span th:text="${book.author}"></span></p>
+            <p><strong>ISBN:</strong> <span th:text="${book.isbn}"></span></p>
+            <p><strong>Category:</strong> <span th:text="${book.category}"></span></p>
+            <p><strong>Page Count:</strong> <span th:text="${book.pageCount}"></span></p>
+            <p><strong>Published Year:</strong> <span th:text="${book.publishedYear}"></span></p>
+            <p><strong>Rack:</strong> <span th:text="${book.rack != null ? book.rack.code : '-'}"></span></p>
+        </div>
+
+        <a th:href="@{/book}" class="mt-4 inline-block text-blue-600 hover:underline">← Back to list</a>
+    </main>
+</div>
+</html>

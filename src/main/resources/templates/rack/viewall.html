@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout}">
+<div th:fragment="content">
+  <h2>All Racks</h2>
+  <a th:href="@{/rack/create}" class="btn btn-primary">+ Add Rack</a>
+  <table>
+    <thead><tr><th>Code</th><th>Category</th><th>Capacity</th><th>Book Count</th><th>Room</th><th>Action</th></tr></thead>
+    <tbody>
+    <tr th:each="rack : ${racks}">
+      <td th:text="${rack.code}"></td>
+      <td th:text="${rack.category}"></td>
+      <td th:text="${rack.capacity}"></td>
+      <td th:text="${rack.bookCount}"></td>
+      <td th:text="${rack.room.name} ?: 'N/A'"></td>
+      <td>
+        <a th:href="@{|/rack/${rack.id}|}" class="btn btn-secondary">View</a>
+        <a th:href="@{|/rack/update/${rack.id}|}" class="btn btn-primary">Edit</a>
+        <a th:href="@{|/rack/delete/${rack.id}|}" class="btn btn-danger">Delete</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</html>

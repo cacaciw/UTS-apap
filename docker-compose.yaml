@@ -1,0 +1,16 @@
+services:
+  apaplib-db:
+    image: postgres:17.5-alpine
+    ports:
+      - '35002:5432'
+    restart: 'no'
+    environment:
+      - POSTGRES_USER=latihan-uts
+      - POSTGRES_PASSWORD=latihan
+      - POSTGRES_DB=latihan
+    volumes:
+      - apaplib-db:/var/lib/postgresql/data
+
+volumes:
+  apaplib-db:
+    driver: local
