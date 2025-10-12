@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Branch Detail - UTS APAP SP 2025</title>
+    <object th:insert="~{fragments/fragment::css}" th:remove="tag"></object>
+    <object th:insert="~{fragments/fragment::js}" th:remove="tag"></object>
+</head>
+<body>
+<nav th:replace="~{fragments/fragment::navbar(branch-detail)}"></nav>
+
+<div class="container">
+    <div class="card m-4 p-4">
+        <div class="card-body">
+            <div class="justify-content-center">
+                <h2 class="mb-4">Detail Branch</h2>
+                <form th:action="@{/branch/add}" th:object="${branchModel}" method="POST">
+                    <div class="form-group row">
+                        <label for="branchId" class="col-4 col-form-label">Id Branch</label>
+                        <div class="col-8">
+                            <input class="form-control" th:field="*{branchId}" type="text" readonly/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="namaBranch" class="col-4 col-form-label">Nama Branch</label>
+                        <div class="col-8">
+                            <input id="namaBranch" th:field="*{namaBranch}" placeholder="contoh: Cabang Jakarta Selatan" type="text" class="form-control" required="required">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="alamat" class="col-4 col-form-label">Alamat</label>
+                        <div class="col-8">
+                            <input id="alamat" th:field="*{alamat}" placeholder="alamat lengkap" type="text" class="form-control" required="required">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="kota" class="col-4 col-form-label">Kota</label>
+                        <div class="col-8">
+                            <select id="kota" th:field="*{kota}" class="custom-select">
+                                <option th:each="option : ${listService.getKotaOptionsList()}"
+                                        th:value="${option}" th:text="${option}">
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="offset-4 col-2">
+                            <button name="save" type="submit" class="btn btn-primary">Update</button>
+                        </div>
+                        <div class="col-2">
+                            <a class="btn btn-primary" href="/">Back</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="justify-content-center">
+                <h2 class="mb-4 mt-5">Daftar Court</h2>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Id Court</th>
+                        <th>Kode Court</th>
+                        <th class="text-right">Harga Sewa</th>
+                        <th>Insiden Terlaporkan</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="court, iterationStatus : ${courtList}"
+                        th:style="${iterationStatus.even} ? 'background: #caf0f8;'">
+                        <td th:text="${court.courtId}"></td>
+                        <td th:text="${court.nomorCourt}"></td>
+                        <td class="text-right" th:text="${#numbers.formatDecimal(court.hargaSewa, 0, 'COMMA', 0, 'POINT')}"></td>
+                        <td th:text="${court.insiden}"></td>
+                        <td th:text="${court.status}"></td>
+                        <td>
+                            <a class="btn btn-secondary"
+                               th:href="@{/court/{courtId}/update(courtId=${court.courtId})}">Update Ketersediaan</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="justify-content-center">
+                    <h2 class="mb-4 mt-5">Tambah Court</h2>
+                    <form th:action="@{/court/add}" th:object="${courtModel}" method="POST">
+                        <input class="form-control" type="hidden" th:field="*{courtId}" readonly/>
+                        <input class="form-control" type="hidden" th:field="*{branchModel.branchId}" readonly/>
+
+                        <div class="form-group row">
+                            <label for="nomorCourt" class="col-4 col-form-label">Kode court</label>
+                            <div class="col-8">
+                                <input id="nomorCourt" th:field="*{nomorCourt}" placeholder="kode court" type="text" class="form-control" required="required">
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="insiden" class="col-4 col-form-label">Insiden Terlaporkan</label>
+                            <div class="col-8">
+                                <input id="insiden" th:field="*{insiden}" placeholder="insiden" type="text" class="form-control" required="required">
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="hargaSewa" class="col-4 col-form-label">Harga sewa</label>
+                            <div class="col-8">
+                                <input id="hargaSewa" th:field="*{hargaSewa}" placeholder="dalam rupiah per jam" type="number" class="form-control" required="required">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="status" class="col-4 col-form-label">Status</label>
+                            <div class="col-8">
+                                <select id="status" th:field="*{status}" class="custom-select">
+                                    <option th:each="option : ${listService.getStatusOptionsList()}"
+                                            th:value="${option}" th:text="${option}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>                        
+
+                        <div class="form-group row">
+                            <div class="offset-4 col-2">
+                                <button name="save" type="submit" class="btn btn-primary">Submit</button>
+                            </div>
+                            <div class="col-2">
+                                <a class="btn btn-primary" href="/">Back</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

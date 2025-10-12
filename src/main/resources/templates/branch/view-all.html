@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lihat Semua Lokasi - UTS APAP 2024</title>
+    <object th:insert="~{fragments/fragment::css}" th:remove="tag"></object>
+    <object th:insert="~{fragments/fragment::js}" th:remove="tag"></object>
+</head>
+<body>
+<nav th:replace="~{fragments/fragment::navbar(branch-view-all)}"></nav>
+
+<div class="container">
+
+    <div class="alert alert-primary" role="alert" th:text="${success}" th:if="${success}"></div>
+    <div class="alert alert-danger" role="alert" th:text="${error}" th:if="${error}"></div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nama Branch</th>
+            <th>Alamat</th>
+            <th>Kota</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="branch, iterationStatus : ${branchList}"
+            th:style="${iterationStatus.even} ? 'background: #caf0f8;'">
+            <td th:text="${branch.branchId}"></td>
+            <td th:text="${branch.namaBranch}"></td>
+            <td th:text="${branch.alamat}"></td>
+            <td th:text="${branch.kota}"></td>
+            <td>
+                <a class="btn btn-secondary"
+                   th:href="@{/branch/{branchId}/view(branchId=${branch.branchId})}">Detail</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

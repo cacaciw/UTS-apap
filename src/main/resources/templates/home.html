@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>UTS - Edy[2200334455] !</title>
+    <object th:insert="~{fragments/fragment::css}" th:remove="tag"></object>
+    <object th:insert="~{fragments/fragment::js}" th:remove="tag"></object></head>
+<body>
+<nav th:replace="~{fragments/fragment::navbar(home)}"></nav>
+
+<div class="d-flex justify-content-center">
+    <div class="m-4">
+        <h2 class="pb-5">Tetiba Tennis Court Booking System</h2>
+        <div class="d-flex justify-content-center">
+            <a th:href="@{/branch/view-all}" class="mx-2 btn btn-outline-primary">Lihat Semua Branch</a>
+            <a th:href="@{/branch/add}" class="mx-2 btn btn-outline-primary">Tambah Branch</a>
+        </div>
+        <div class="my-3 d-flex justify-content-center">
+            <a th:href="@{/court/view-all}" class="mx-2 btn btn-outline-primary">Lihat Semua Court</a>
+            <a th:href="@{/court/view-all}" class="mx-2 btn btn-outline-primary">Lihat Court Tersedia</a>
+            <a th:href="@{/report/statistics}" class="mx-2 btn btn-outline-primary">Statistik</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

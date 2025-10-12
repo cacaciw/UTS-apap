@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistik Branch - UTS APAP SP 2025</title>
+    <object th:insert="~{fragments/fragment :: css}" th:remove="tag"></object>
+    <object th:insert="~{fragments/fragment :: js}" th:remove="tag"></object>
+</head>
+<body>
+<nav th:replace="~{fragments/fragment :: navbar(statistik)}"></nav>
+
+<div class="container">
+
+    <h1 class="mt-4 py-4">Statistik per Branch</h1>
+
+    <table id="table_result" class="display" style="width:100%">
+        <thead>
+        <tr>
+            <th>Branch</th>
+            <th>Jumlah Court Disewakan</th>
+            <th>Jumlah Uang Sewa Per Jam</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Data 1</td>
+            <td>Data 2</td>
+            <td>Data 3</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h1 class="mt-4 py-4">Court Tersedia</h1>
+
+    <table id="table_court" class="display" style="width:100%">
+        <thead>
+        <tr>
+            <th>Branch</th>
+            <th>Id Court</th>
+            <th>Kode Court</th>
+            <th>Insiden</th>
+            <th>Harga Sewa</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>    
+
+</div>
+
+
+<script th:inline="javascript">
+    $(document).ready(function () {
+        $('#table_result').DataTable({
+            "ajax": {
+                "url": "/api/statistics",
+                "dataSrc": ''
+            },
+            "searching": true,
+            "ordering": true,
+            "columns": [
+                {"data": "namaBranch"},
+                {"data": "courtDisewakan"},
+                {"data": "totalUangSewa"},
+            ],
+            columnDefs: [
+                {
+                    targets: [2],
+                    className: 'text-right', 
+                    render: function (data, type, row) {
+                        return data.toLocaleString('en-US'); // Use 'en-US' locale for comma as thousand separator
+                    }
+                }
+            ]
+        });
+    });
+
+    $(document).ready(function () {
+        $('#table_court').DataTable({
+            "ajax": {
+                "url": "/api/court/tersedia",
+                "dataSrc": ''
+            },
+            "searching": true,
+            "ordering": true,
+            "columns": [
+                {"data": "branchModel.namaBranch"},
+                {"data": "courtId"},
+                {"data": "nomorCourt"},
+                {"data": "insiden"},
+                {"data": "hargaSewa"},
+                {"data": "status"},             
+            ],
+            columnDefs: [
+                {
+                    targets: [4],
+                    className: 'text-right', 
+                    render: function (data, type, row) {
+                        return data.toLocaleString('en-US'); // Use 'en-US' locale for comma as thousand separator
+                    }
+                }
+            ]
+        });
+    });
+</script>
+
+</body>
+</html>
